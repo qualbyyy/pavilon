@@ -1,0 +1,10 @@
+pages:
+  stage: deploy
+  script:
+    - echo deploy
+  pages: true
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
