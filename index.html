@@ -1,2 +1,84 @@
 <!doctype html>
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>qualbyy</title><body style="font-family:system-ui;display:grid;place-items:center;min-height:100vh;margin:0;background:#f3ead8;color:#2b2118"><h1>пробный сайт на GitLab Pages</h1></body></html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Павильон Вики β</title>
+<meta name="description" content="Павильон Вики β — народный справочник Telegram-чата «Павильон»: участники, срачи, мемы и события.">
+<meta name="theme-color" content="#1E3FFF">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<header class="top">
+  <div class="top__inner">
+    <a class="logo" href="#/" aria-label="Павильон Вики, на главную">
+      <img class="logo__mark" src="assets/avatar-chat.jpg" alt="" width="40" height="40">
+      <span class="logo__text">Павильон<span class="logo__tag">вики</span><span class="logo__beta" aria-label="бета-версия">β</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Разделы">
+      <a href="#/uchastniki">Участники</a>
+      <a href="#/srachi">Срачи</a>
+      <a href="#/memy">Мемы</a>
+      <a href="#/sobytiya">События</a>
+    </nav>
+
+    <div class="top__tools">
+      <form class="search" role="search" id="search-form">
+        <label class="sr-only" for="q">Поиск по вики</label>
+        <input id="q" name="q" type="search" placeholder="найти в архиве" autocomplete="off" spellcheck="false">
+        <button type="submit" aria-label="Искать">найти</button>
+      </form>
+      <a class="topbtn" href="#/avtory">авторы</a>
+      <button class="topbtn topbtn--support" type="button" data-support>поддержать</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <div class="foot__brand">
+      <p class="foot__title">Павильон Вики</p>
+      <p class="foot__note">Народный архив. Не является официальным источником, хотя очень старается.</p>
+    </div>
+    <nav class="foot__nav" aria-label="Разделы в подвале">
+      <a href="#/uchastniki">Участники</a>
+      <a href="#/srachi">Срачи</a>
+      <a href="#/memy">Мемы</a>
+      <a href="#/sobytiya">События</a>
+      <a href="#/avtory">Авторы</a>
+    </nav>
+    <p class="foot__legal">Все совпадения случайны, но тщательно проверены. Личные данные не публикуются.</p>
+  </div>
+</footer>
+
+<dialog class="sheet" id="support-dialog" aria-labelledby="support-title">
+  <div class="sheet__head">
+    <h2 id="support-title">Поддержать автора</h2>
+    <button class="sheet__close" type="button" data-close-support aria-label="Закрыть">×</button>
+  </div>
+  <p class="sheet__lead">Сайт живёт на энтузиазме, ночном коде и карточках редакции. Если хочется занести на пиво коту — вот реквизиты.</p>
+  <div class="sheet__group">
+    <p class="sheet__label">перевод на карту</p>
+    <ul class="cards" id="support-cards"></ul>
+  </div>
+  <div class="sheet__group">
+    <p class="sheet__label">подарки, стикеры и просто поболтать</p>
+    <a class="btn btn--line" id="support-telegram" href="https://t.me/qualbyy" target="_blank" rel="noopener">@qualbyy</a>
+  </div>
+</dialog>
+
+<script src="data/articles.js"></script>
+<script src="assets/coordinates.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
