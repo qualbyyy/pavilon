@@ -254,10 +254,6 @@
             '<div class="hero__actions">' +
               '<a class="btn" href="#/uchastniki">Открыть каталог</a>' +
               '<a class="btn btn--line" href="#/search?q=">Искать в архиве</a>' +
-              '<a class="btn btn--green" href="https://t.me/sanberss" target="_blank" rel="noopener">' +
-                '<svg class="btn__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21.4 4.3a1.2 1.2 0 0 0-1.25-.2L2.8 10.9a1.1 1.1 0 0 0 .06 2.08l4.4 1.44 1.72 5.34a1 1 0 0 0 1.66.4l2.46-2.36 4.54 3.34a1.2 1.2 0 0 0 1.88-.72L22 5.4a1.2 1.2 0 0 0-.6-1.1ZM9.4 15.1l-.4 3.2-1.1-3.5 9.8-6.4-8.3 6.7Z"/></svg>' +
-                "<span>Местность Санжарика</span>" +
-              "</a>" +
             "</div>" +
           "</div>" +
           '<aside class="passport" aria-label="Паспорт чата">' +
@@ -294,7 +290,16 @@
         "<span>кот одобряет</span>" +
       "</div></div>" +
       '<div class="wrap">' +
-        '<p class="notice"><strong>18+ и не для всех.</strong> Чат не семейный: тут шутят черновато, спорят жёстко и иногда переходят границы. Если такое не по вам — закройте вкладку, никто не обидится.</p>' +
+        '<div class="notice-row">' +
+          '<p class="notice"><strong>18+ и не для всех.</strong> Чат не семейный: тут шутят черновато, спорят жёстко и иногда переходят границы. Если такое не по вам — закройте вкладку, никто не обидится.</p>' +
+          '<a class="chat-card" href="https://t.me/sanberss" target="_blank" rel="noopener">' +
+            '<span class="chat-card__title">' +
+              '<svg class="btn__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21.4 4.3a1.2 1.2 0 0 0-1.25-.2L2.8 10.9a1.1 1.1 0 0 0 .06 2.08l4.4 1.44 1.72 5.34a1 1 0 0 0 1.66.4l2.46-2.36 4.54 3.34a1.2 1.2 0 0 0 1.88-.72L22 5.4a1.2 1.2 0 0 0-.6-1.1ZM9.4 15.1l-.4 3.2-1.1-3.5 9.8-6.4-8.3 6.7Z"/></svg>' +
+              "Местность Санжарика" +
+            "</span>" +
+            '<span class="chat-card__desc">Вход в Telegram-чат «Павильон». Живое общение, мемы и всё, что потом попадает в архив.</span>' +
+          "</a>" +
+        "</div>" +
       "</div>" +
       '<div class="wrap">' +
         '<section class="section" aria-labelledby="cats-title">' +
