@@ -1105,7 +1105,8 @@ img { max-width: 100%; height: auto; }
   .logo__mark { width: 32px; height: 32px; box-shadow: 2px 2px 0 var(--ink); }
   .logo__text { font-size: 1rem; gap: 5px; }
   .logo__tag { padding: 1px 5px 2px; }
-  .nav { grid-column: 1 / -1; grid-row: 3; width: 100%; margin-left: 0; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+  .nav { grid-column: 1 / -1; grid-row: 3; width: 100%; margin-left: 0; overflow-x: visible; flex-wrap: wrap; justify-content: space-between; gap: 4px; padding-bottom: 0; }
+  .nav a { font-size: 0.86rem; padding: 5px 6px; }
   .search button { padding: 0 9px; }
   .wrap { padding: 0 14px; }
   .cats, .list-grid, .authors { grid-template-columns: 1fr; }
