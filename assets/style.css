@@ -18,7 +18,7 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
 
 body {
   margin: 0;
@@ -31,10 +31,10 @@ body {
   font-family: var(--body);
   font-size: clamp(16px, 0.5rem + 0.55vw, 18px);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-main { flex: 1; }
+main { flex: 1; overflow-x: clip; }
 
 h1, h2, h3, h4 {
   font-family: var(--display);
@@ -1109,6 +1109,7 @@ img { max-width: 100%; height: auto; }
   .nav a { font-size: 0.86rem; padding: 5px 6px; }
   .search button { padding: 0 9px; }
   .wrap { padding: 0 14px; }
+  .passport { transform: none; max-width: 100%; }
   .cats, .list-grid, .authors { grid-template-columns: 1fr; }
   .cat-tile { min-height: 150px; }
   .row { grid-template-columns: 1fr auto; }
