@@ -19,13 +19,15 @@ const AUTHORS = [
     name: "qualbyy",
     role: "разработчик",
     note: "Код, вёрстка и техническая часть сайта.",
-    avatar: "assets/avatars/qualbyy.jpg"
+    avatar: "assets/avatars/qualbyy.jpg",
+    telegram: "qualbyy"
   },
   {
     name: "Гринч69",
     role: "редактор",
     note: "Статьи, редактура и наполнение архива.",
-    avatar: "assets/avatars/grinch.jpg"
+    avatar: "assets/avatars/grinch.jpg",
+    telegram: "karl_markc"
   }
 ];
 
@@ -33,7 +35,9 @@ const SPONSORS = [
   {
     name: "ggforce",
     badge: "[BIG SHOT]",
-    note: "Спонсор Павильон Вики."
+    note: "Спонсор Павильон Вики.",
+    avatar: "assets/avatars/ggforce.jpg",
+    telegram: "ggforce69"
   }
 ];
 

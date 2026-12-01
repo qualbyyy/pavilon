@@ -254,6 +254,10 @@
             '<div class="hero__actions">' +
               '<a class="btn" href="#/uchastniki">Открыть каталог</a>' +
               '<a class="btn btn--line" href="#/search?q=">Искать в архиве</a>' +
+              '<a class="btn btn--green" href="https://t.me/sanberss" target="_blank" rel="noopener">' +
+                '<svg class="btn__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21.4 4.3a1.2 1.2 0 0 0-1.25-.2L2.8 10.9a1.1 1.1 0 0 0 .06 2.08l4.4 1.44 1.72 5.34a1 1 0 0 0 1.66.4l2.46-2.36 4.54 3.34a1.2 1.2 0 0 0 1.88-.72L22 5.4a1.2 1.2 0 0 0-.6-1.1ZM9.4 15.1l-.4 3.2-1.1-3.5 9.8-6.4-8.3 6.7Z"/></svg>' +
+                "<span>Местность Санжарика</span>" +
+              "</a>" +
             "</div>" +
           "</div>" +
           '<aside class="passport" aria-label="Паспорт чата">' +
@@ -506,6 +510,15 @@
       "</div>";
   }
 
+  function renderTgBtn(handle) {
+    if (!handle) return "";
+    var clean = String(handle).replace(/^@/, "");
+    return '<a class="btn btn--tg btn--tg-sm" href="' + esc(safeUrl("https://t.me/" + clean)) + '" target="_blank" rel="noopener">' +
+      '<svg class="btn__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M21.4 4.3a1.2 1.2 0 0 0-1.25-.2L2.8 10.9a1.1 1.1 0 0 0 .06 2.08l4.4 1.44 1.72 5.34a1 1 0 0 0 1.66.4l2.46-2.36 4.54 3.34a1.2 1.2 0 0 0 1.88-.72L22 5.4a1.2 1.2 0 0 0-.6-1.1ZM9.4 15.1l-.4 3.2-1.1-3.5 9.8-6.4-8.3 6.7Z"/></svg>' +
+      "<span>@" + esc(clean) + "</span>" +
+    "</a>";
+  }
+
   function viewAuthors() {
     var cards = (typeof AUTHORS === "undefined" ? [] : AUTHORS).map(function (author) {
       var photo = author.avatar
@@ -517,6 +530,7 @@
           '<p class="author__role">' + esc(author.role) + "</p>" +
           '<h2 class="author__name">' + esc(author.name) + "</h2>" +
           '<p class="author__note">' + esc(author.note) + "</p>" +
+          renderTgBtn(author.telegram) +
         "</div>" +
       "</article>";
     }).join("");
@@ -527,12 +541,18 @@
           '<h2 class="sponsors__title" id="sponsors-title">Спонсоры</h2>' +
           '<div class="sponsors__list">' +
             sponsors.map(function (sponsor) {
-              return '<article class="sponsor">' +
-                '<div class="sponsor__head">' +
+              var photo = sponsor.avatar
+                ? '<div class="author__photo"><img src="' + esc(safeUrl(sponsor.avatar)) + '" alt="' + esc(sponsor.name) + '" loading="lazy"></div>'
+                : "";
+              var body = '<div class="sponsor__head">' +
                   '<h3 class="sponsor__name">' + esc(sponsor.name) + "</h3>" +
                   (sponsor.badge ? '<span class="chip chip--gold">' + esc(sponsor.badge) + "</span>" : "") +
                 "</div>" +
                 (sponsor.note ? '<p class="sponsor__note">' + esc(sponsor.note) + "</p>" : "") +
+                renderTgBtn(sponsor.telegram);
+              return '<article class="sponsor' + (photo ? " sponsor--with-photo" : "") + '">' +
+                photo +
+                (photo ? '<div class="sponsor__body">' + body + "</div>" : body) +
               "</article>";
             }).join("") +
           "</div>" +

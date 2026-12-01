@@ -387,6 +387,12 @@ img { max-width: 100%; height: auto; }
   color: var(--ink);
 }
 
+.btn--green {
+  background: #168A45;
+  color: #FFFFFF;
+}
+.btn--green:hover { background: #127339; }
+
 .btn--tg {
   width: 100%;
   justify-content: center;
@@ -394,6 +400,13 @@ img { max-width: 100%; height: auto; }
   color: #FFFFFF;
 }
 .btn--tg:hover { background: #1B8CC2; }
+.btn--tg-sm {
+  width: auto;
+  margin-top: auto;
+  padding: 7px 12px;
+  font-size: 0.85rem;
+  gap: 7px;
+}
 .btn__icon { flex-shrink: 0; display: block; }
 
 /* passport card */
@@ -926,13 +939,18 @@ img { max-width: 100%; height: auto; }
   text-transform: uppercase;
 }
 
-.author__body { padding: 18px; }
+.author__body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
 
 .author__role { margin: 0 0 6px; font-size: 0.82rem; font-weight: 600; color: var(--blue-deep); }
 
 .author__name { font-size: 1.5rem; margin-bottom: 10px; }
 
-.author__note { margin: 0; font-size: 0.93rem; color: #46423a; }
+.author__note { margin: 0 0 14px; font-size: 0.93rem; color: #46423a; }
 
 .sponsors {
   margin-top: 34px;
@@ -956,6 +974,17 @@ img { max-width: 100%; height: auto; }
   box-shadow: var(--shadow-sm);
   padding: 18px 20px;
 }
+.sponsor--with-photo {
+  padding: 0;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+}
+.sponsor__body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
 
 .sponsor__head {
   display: flex;
@@ -969,7 +998,7 @@ img { max-width: 100%; height: auto; }
 }
 
 .sponsor__note {
-  margin: 8px 0 0;
+  margin: 8px 0 14px;
   font-size: 0.92rem;
   color: #46423a;
 }
@@ -1147,10 +1176,10 @@ img { max-width: 100%; height: auto; }
   .foot__inner { grid-template-columns: 1fr; }
   .foot__nav { justify-self: start; text-align: left; }
   .stamp { font-size: 0.62rem; }
-  .author { grid-template-columns: 110px minmax(0, 1fr); }
+  .author, .sponsor--with-photo { grid-template-columns: 110px minmax(0, 1fr); }
   .author__photo { min-height: 110px; }
   .author__mono { font-size: 2.6rem; }
-  .author__body { padding: 14px; }
+  .author__body, .sponsor__body { padding: 14px; }
 }
 
 @media (max-width: 520px) {
