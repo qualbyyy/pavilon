@@ -119,6 +119,7 @@
     text = text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, label, href) {
       return keep('<a href="' + esc(safeUrl(href)) + '">' + esc(label) + "</a>");
     });
+    text = esc(text);
     text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     text = text.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
 
@@ -134,15 +135,15 @@
       var first = lines[0];
 
       if (/^###\s+/.test(first)) {
-        out.push("<h3>" + inline(esc(first.replace(/^###\s+/, ""))) + "</h3>");
+        out.push("<h3>" + inline(first.replace(/^###\s+/, "")) + "</h3>");
         return;
       }
       if (/^##\s+/.test(first)) {
-        out.push("<h2>" + inline(esc(first.replace(/^##\s+/, ""))) + "</h2>");
+        out.push("<h2>" + inline(first.replace(/^##\s+/, "")) + "</h2>");
         return;
       }
       if (/^#\s+/.test(first)) {
-        out.push("<h2>" + inline(esc(first.replace(/^#\s+/, ""))) + "</h2>");
+        out.push("<h2>" + inline(first.replace(/^#\s+/, "")) + "</h2>");
         return;
       }
       if (/^-{3,}$/.test(first.trim())) {
@@ -151,25 +152,25 @@
       }
       if (/^>\s?/.test(first)) {
         var quote = lines.map(function (l) { return l.replace(/^>\s?/, ""); }).join("\n");
-        out.push("<blockquote><p>" + inline(esc(quote)).replace(/\n/g, "<br>") + "</p></blockquote>");
+        out.push("<blockquote><p>" + inline(quote).replace(/\n/g, "<br>") + "</p></blockquote>");
         return;
       }
       if (/^\s*[-*]\s+/.test(first)) {
         var items = lines
           .filter(function (l) { return /^\s*[-*]\s+/.test(l); })
-          .map(function (l) { return "<li>" + inline(esc(l.replace(/^\s*[-*]\s+/, ""))) + "</li>"; });
+          .map(function (l) { return "<li>" + inline(l.replace(/^\s*[-*]\s+/, "")) + "</li>"; });
         out.push("<ul>" + items.join("") + "</ul>");
         return;
       }
       if (/^\s*\d+\.\s+/.test(first)) {
         var orderedItems = lines
           .filter(function (l) { return /^\s*\d+\.\s+/.test(l); })
-          .map(function (l) { return "<li>" + inline(esc(l.replace(/^\s*\d+\.\s+/, ""))) + "</li>"; });
+          .map(function (l) { return "<li>" + inline(l.replace(/^\s*\d+\.\s+/, "")) + "</li>"; });
         out.push("<ol>" + orderedItems.join("") + "</ol>");
         return;
       }
 
-      out.push("<p>" + inline(esc(lines.join(" ").replace(/\s+/g, " "))) + "</p>");
+      out.push("<p>" + inline(lines.join(" ").replace(/\s+/g, " ")) + "</p>");
     });
 
     return out.join("\n");
@@ -182,6 +183,17 @@
       .replace(/[#>*`_]/g, "")
       .replace(/\s+/g, " ")
       .trim();
+  }
+
+  function cardExcerpt(article) {
+    if (article.tagline) return article.tagline;
+    var firstPara = String(article.body || "")
+      .replace(/\r\n/g, "\n")
+      .split(/\n{2,}/)
+      .map(function (b) { return b.trim(); })
+      .find(function (b) { return b && !/^#/.test(b) && !/^!\[/.test(b); });
+    var text = plainText(firstPara || article.body);
+    return text.length > 120 ? text.slice(0, 120).replace(/\s+\S*$/, "") + "…" : text;
   }
 
   /* ---------- cards ---------- */
@@ -200,7 +212,7 @@
       '<div class="card__body">' +
         catChip(article.category, true) +
         '<h3 class="card__title">' + esc(article.title) + "</h3>" +
-        '<p class="card__desc">' + esc(article.tagline || plainText(article.body).slice(0, 120)) + "</p>" +
+        '<p class="card__desc">' + esc(cardExcerpt(article)) + "</p>" +
         '<div class="card__meta"><span>' + esc(formatDate(article.updated || article.date)) + "</span></div>" +
       "</div></a>";
   }
@@ -252,20 +264,26 @@
                 '<div class="passport__row"><dt>Название</dt><dd>Павильон</dd></div>' +
                 '<div class="passport__row"><dt>Формат</dt><dd>народный архив</dd></div>' +
                 '<div class="passport__row"><dt>Тон</dt><dd>стёб, местами чёрный</dd></div>' +
-                '<div class="passport__row"><dt>Главред</dt><dd>Гринч69</dd></div>' +
+                '<div class="passport__row"><dt>Редактор</dt><dd>Гринч69</dd></div>' +
                 '<div class="passport__row"><dt>Код</dt><dd>qualbyy</dd></div>' +
+                (typeof SPONSORS !== "undefined" && SPONSORS.length
+                  ? '<div class="passport__row"><dt>Спонсор</dt><dd class="passport__sponsor">' +
+                      esc(SPONSORS[0].name) +
+                      (SPONSORS[0].badge ? ' <span class="chip chip--gold">' + esc(SPONSORS[0].badge) + "</span>" : "") +
+                    "</dd></div>"
+                  : "") +
               "</dl>" +
             "</div>" +
           "</aside>" +
         "</section>" +
       "</div>" +
       '<div class="band" aria-hidden="true"><div class="band__track">' +
-        "<span>не является официальным источником</span>" +
-        "<span>все совпадения случайны</span>" +
-        "<span>личные данные не публикуются</span>" +
-        "<span>шутки местами чёрные</span>" +
-        "<span>кот одобряет</span>" +
-        "<span>не является официальным источником</span>" +
+        Array(4).join(
+          "<span>все совпадения случайны</span>" +
+          "<span>личные данные не публикуются</span>" +
+          "<span>шутки местами чёрные</span>" +
+          "<span>кот одобряет</span>"
+        ) +
         "<span>все совпадения случайны</span>" +
         "<span>личные данные не публикуются</span>" +
         "<span>шутки местами чёрные</span>" +
@@ -281,18 +299,6 @@
             '<p class="section__note">Четыре полки. Всё, что не влезло, влезет со временем.</p>' +
           "</div>" +
           '<div class="cats">' + tiles + "</div>" +
-        "</section>" +
-        '<section class="section" aria-labelledby="process-title">' +
-          '<div class="section__head">' +
-            '<h2 class="section__title" id="process-title">Как сюда попадают</h2>' +
-            '<p class="section__note">Материалы присылают участники. Редакция собирает из них статью и отвечает за то, что получилось.</p>' +
-          "</div>" +
-          '<ol class="process">' +
-            '<li class="process__step"><span class="process__num">01</span><h3>Присылают</h3><p>Текст, аватар, детали — в личку редакции.</p></li>' +
-            '<li class="process__step"><span class="process__num">02</span><h3>Собираем</h3><p>Из сообщения получается статья: факты, цитаты, связи.</p></li>' +
-            '<li class="process__step"><span class="process__num">03</span><h3>Чистим</h3><p>Редактор вычитывает текст и убирает то, что лучше не публиковать.</p></li>' +
-            '<li class="process__step"><span class="process__num">04</span><h3>Публикуем</h3><p>Статья появляется здесь и живёт, пока её не перепишут.</p></li>' +
-          "</ol>" +
         "</section>" +
         '<section class="section" aria-labelledby="fresh-title">' +
           '<div class="section__head">' +
@@ -339,7 +345,7 @@
 
     var participantRows = article.category === "uchastniki"
       ? [
-          ["Так же известен как", article.aliases],
+          ["Также известен как", article.aliases],
           ["Статус", article.status],
           ["Дата рождения", article.birthDate],
           ["Место рождения", article.birthPlace],
@@ -431,7 +437,15 @@
     return ARTICLES.map(function (a) {
       return {
         article: a,
-        haystack: [a.title, a.tagline || "", (a.tags || []).join(" "), plainText(a.body)]
+        haystack: [
+          a.title,
+          a.tagline || "",
+          a.aliases || "",
+          a.ideology || "",
+          a.origin || "",
+          (a.tags || []).join(" "),
+          plainText(a.body)
+        ]
           .join(" ")
           .toLowerCase()
       };
@@ -507,13 +521,32 @@
       "</article>";
     }).join("");
 
+    var sponsors = (typeof SPONSORS === "undefined" ? [] : SPONSORS);
+    var sponsorsBlock = sponsors.length
+      ? '<section class="sponsors" aria-labelledby="sponsors-title">' +
+          '<h2 class="sponsors__title" id="sponsors-title">Спонсоры</h2>' +
+          '<div class="sponsors__list">' +
+            sponsors.map(function (sponsor) {
+              return '<article class="sponsor">' +
+                '<div class="sponsor__head">' +
+                  '<h3 class="sponsor__name">' + esc(sponsor.name) + "</h3>" +
+                  (sponsor.badge ? '<span class="chip chip--gold">' + esc(sponsor.badge) + "</span>" : "") +
+                "</div>" +
+                (sponsor.note ? '<p class="sponsor__note">' + esc(sponsor.note) + "</p>" : "") +
+              "</article>";
+            }).join("") +
+          "</div>" +
+        "</section>"
+      : "";
+
     main.innerHTML =
       '<div class="wrap">' +
         '<header class="page-head">' +
           '<h1 class="page-head__title">Авторы вики</h1>' +
-          '<p class="page-head__lead">Сайт делают два человека: один пишет код, второй решает, что из этого можно показывать людям. Виноваты оба.</p>' +
+          '<p class="page-head__lead">Над вики работают разработчик и редактор архива.</p>' +
         "</header>" +
         '<div class="authors">' + cards + "</div>" +
+        sponsorsBlock +
         '<div class="authors__foot">' +
           '<p>Хочешь свою статью или аватарку на сайте? Скинь материал редакции — дальше наша работа.</p>' +
           '<button class="btn" type="button" data-support>Поддержать автора</button>' +
@@ -607,9 +640,9 @@
       document.title = "Страница не найдена — Павильон Вики β";
     }
 
-    document.querySelectorAll(".nav a").forEach(function (link) {
+    document.querySelectorAll('.nav a, .topbtn[href="#/avtory"]').forEach(function (link) {
       var slug = link.getAttribute("href").replace("#/", "");
-      if (slug === currentCat) {
+      if (slug === currentCat || (slug === "avtory" && parts[0] === "avtory")) {
         link.setAttribute("aria-current", "page");
       } else {
         link.removeAttribute("aria-current");

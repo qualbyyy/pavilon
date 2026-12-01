@@ -10,7 +10,8 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=block">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=block" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -47,8 +48,8 @@
 <footer class="foot">
   <div class="foot__inner">
     <div class="foot__brand">
-      <p class="foot__title">Павильон Вики</p>
-      <p class="foot__note">Народный архив. Не является официальным источником, хотя очень старается.</p>
+      <p class="foot__title">Павильон Вики <span class="foot__ver">v2 от 1.12.2026</span></p>
+      <p class="foot__note">Народный архив Telegram-чата «Павильон».</p>
     </div>
     <nav class="foot__nav" aria-label="Разделы в подвале">
       <a href="#/uchastniki">Участники</a>
@@ -68,7 +69,7 @@
   </div>
   <p class="sheet__lead">Сайт живёт на энтузиазме, ночном коде и карточках редакции. Если хочется занести на пиво коту — вот реквизиты.</p>
   <div class="sheet__group">
-    <p class="sheet__label">перевод на карту</p>
+    <p class="sheet__label">перевод на карту — Александр Ш.</p>
     <ul class="cards" id="support-cards"></ul>
   </div>
   <div class="sheet__group">
