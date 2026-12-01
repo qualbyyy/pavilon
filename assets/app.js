@@ -560,6 +560,12 @@
   var supportCards = document.getElementById("support-cards");
   var supportTelegram = document.getElementById("support-telegram");
 
+  var BANK_ICONS = {
+    vtb: '<svg class="bank-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5.2 4.5h11.3l-1.1 2.7H4.1l1.1-2.7Zm-1.3 4.1h11.3l-1.1 2.7H2.8l1.1-2.7Zm-1.3 4.1h11.3l-1.1 2.7H1.5l1.1-2.7Z"/></svg>',
+    tbank: '<svg class="bank-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 2.5h14v7.6c0 3.7-2.6 6.2-7 7.9-4.4-1.7-7-4.2-7-7.9V2.5Zm2.8 3.2v2.1h3v6.2h2.4V7.8h3V5.7H5.8Z"/></svg>',
+    alfa: '<svg class="bank-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 2.5 5 14h2.5l1-2.5h3l1 2.5H15L10 2.5Zm-.8 6.8L10 7.1l.8 2.2H9.2ZM4.5 15.5h11v2h-11v-2Z"/></svg>'
+  };
+
   function renderSupport() {
     if (typeof SUPPORT === "undefined") return;
 
@@ -570,8 +576,9 @@
       supportCards.innerHTML = cards.length
         ? cards.map(function (card) {
             var raw = String(card.number).replace(/\s+/g, "");
-            return '<li class="card-row">' +
-              '<span class="card-row__bank">' + esc(card.bank) + "</span>" +
+            var icon = card.theme && BANK_ICONS[card.theme] ? BANK_ICONS[card.theme] : "";
+            return '<li class="card-row' + (card.theme ? " card-row--" + esc(card.theme) : "") + '">' +
+              '<span class="card-row__bank">' + icon + "<span>" + esc(card.bank) + "</span></span>" +
               '<button class="card-row__num" type="button" data-copy="' + esc(raw) + '">' +
                 esc(card.number) + '<span class="card-row__hint">скопировать</span></button>' +
               "</li>";
@@ -581,7 +588,9 @@
 
     if (supportTelegram && SUPPORT.telegram) {
       supportTelegram.href = "https://t.me/" + encodeURIComponent(SUPPORT.telegram);
-      supportTelegram.textContent = "@" + SUPPORT.telegram;
+      var tgLabel = supportTelegram.querySelector("span");
+      if (tgLabel) tgLabel.textContent = "Telegram @" + SUPPORT.telegram;
+      else supportTelegram.textContent = "Telegram @" + SUPPORT.telegram;
     }
   }
 

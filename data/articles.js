@@ -40,9 +40,9 @@ const SPONSORS = [
 const SUPPORT = {
   telegram: "qualbyy",
   cards: [
-    { bank: "ВТБ", number: "2200 2488 7112 6909" },
-    { bank: "Т-Банк", number: "2200 7007 4739 6504" },
-    { bank: "Альфа-Банк", number: "2200 1529 6879 2492" }
+    { bank: "ВТБ", theme: "vtb", number: "2200 2488 7112 6909" },
+    { bank: "Т-Банк", theme: "tbank", number: "2200 7007 4739 6504" },
+    { bank: "Альфа-Банк", theme: "alfa", number: "2200 1529 6879 2492" }
   ]
 };
 
